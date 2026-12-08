@@ -1,6 +1,16 @@
 'use client'
 import { motion } from 'framer-motion'
-import { ShieldCheck, Activity, Sparkles, Search, Layers, PieChart } from 'lucide-react'
+import {
+  ShieldCheck,
+  Activity,
+  Sparkles,
+  Search,
+  Layers,
+  PieChart,
+  GitCompare,
+  Gauge,
+  Braces,
+} from 'lucide-react'
 import { Card } from '@/components/ui/card'
 
 export function AdvancedFeatures() {
@@ -13,15 +23,15 @@ export function AdvancedFeatures() {
       bg: 'bg-rose-500/10'
     },
     {
-      title: 'AI Assistance',
-      description: 'Write complex queries faster with context-aware AI that understands your specific schema.',
+      title: 'AI Performance Copilot',
+      description: 'Diagnose slow queries from execution plans, redact literals client-side, and scaffold index migrations in one click.',
       icon: Sparkles,
       color: 'text-amber-500',
       bg: 'bg-amber-500/10'
     },
     {
       title: 'Auto Discovery',
-      description: 'Automatically find local databases from Docker containers and environment variables.',
+      description: 'Automatically find local SQL and MongoDB databases from Docker containers and running ports.',
       icon: Search,
       color: 'text-blue-500',
       bg: 'bg-blue-500/10'
@@ -34,18 +44,39 @@ export function AdvancedFeatures() {
       bg: 'bg-emerald-500/10'
     },
     {
-      title: 'Schema Explorer',
-      description: 'Navigate complex schemas with powerful search, filtering, and cross-referencing tools.',
+      title: 'Schema & Index Health',
+      description: 'Explore schemas, detect unused or duplicate indexes, and scaffold safe drop migrations.',
       icon: Layers,
       color: 'text-purple-500',
       bg: 'bg-purple-500/10'
     },
     {
       title: 'Charts & Visualization',
-      description: 'Turn your query results into beautiful charts and dashboards instantly.',
+      description: 'Turn query results into interactive charts with AI-recommended chart types and axes.',
       icon: PieChart,
       color: 'text-indigo-500',
       bg: 'bg-indigo-500/10'
+    },
+    {
+      title: 'Explain Plan Visualizer',
+      description: 'Inspect visual EXPLAIN trees and bottleneck alerts across PostgreSQL, MySQL, SQLite, DuckDB, ClickHouse, and MongoDB.',
+      icon: Gauge,
+      color: 'text-cyan-500',
+      bg: 'bg-cyan-500/10'
+    },
+    {
+      title: 'MongoDB Native Workspace',
+      description: 'Query with mongosh or JSON, compose aggregation pipelines visually, infer schemas, and stream bulk imports/exports.',
+      icon: Braces,
+      color: 'text-green-500',
+      bg: 'bg-green-500/10'
+    },
+    {
+      title: 'Auto-Migration Generator',
+      description: 'Diff live schemas against snapshots or Git refs to generate reversible -- +up / -- +down SQL and .mql.json manifests.',
+      icon: GitCompare,
+      color: 'text-orange-500',
+      bg: 'bg-orange-500/10'
     }
   ]
 

@@ -7,7 +7,7 @@ export const faqs: FAQ[] = [
   {
     question: "Which databases are supported?",
     answer:
-      "RelWave currently supports PostgreSQL, MySQL, MariaDB, and SQLite. Additional database support may be added in future releases."
+      "RelWave supports PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, ClickHouse, and MongoDB — covering relational, analytical, and document workloads in a single local-first desktop client."
   },
   {
     question: "Does RelWave store my database data?",

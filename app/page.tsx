@@ -14,7 +14,8 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: "RelWave - The Local-First Database Client",
-  description: "RelWave is a modern, cross-platform database management and visualization tool. Connect, explore, and visually map PostgreSQL, MySQL, MariaDB, and SQLite databases naturally.",
+  description:
+    "RelWave is a modern, local-first database management and visualization tool for PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, ClickHouse, and MongoDB.",
   alternates: {
     canonical: 'https://relwave.tech',
   },

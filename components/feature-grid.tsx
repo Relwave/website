@@ -14,20 +14,20 @@ const features = [
     points: ['Interactive relationship maps', 'Table and column context', 'Export-oriented diagram views'],
   },
   {
-    title: 'SQL editor and query results',
+    title: 'SQL & MQL workspaces with Explain',
     description:
-      'Write SQL in a focused workspace, run queries, and inspect result sets without losing the schema context that shaped the query.',
+      'Write SQL or mongosh/JSON queries in a focused multi-tab workspace, inspect results, and visualize execution plans with bottleneck alerts.',
     icon: PlaySquare,
     videoSrc: '/SQL_WORKSPACE.mp4',
-    points: ['Multi-tab query workspace', 'Execution results', 'History-oriented workflows'],
+    points: ['Multi-tab query workspace', 'Explain plan visualizer', 'MongoDB aggregation builder'],
   },
   {
-    title: 'Migration workflow',
+    title: 'Auto-migration & schema diff workflow',
     description:
-      'Design database structure changes, preview migration SQL, and keep those changes understandable before they reach production.',
+      'Compare live schemas against snapshots or Git refs, detect safe vs. destructive drift, and generate reversible -- +up / -- +down migrations.',
     icon: Workflow,
     videoSrc: '/MIGRATION_WORKFLOW.mp4',
-    points: ['Migration preview', 'Schema change flow', 'Rollback-oriented review'],
+    points: ['Cross-engine schema diff', 'Reversible SQL & .mql.json', 'Destructive change guardrails'],
   },
   {
     title: 'Git-native schema changes',
@@ -49,12 +49,15 @@ function IntegrationStrip() {
         </div>
         <h3 className="font-display text-3xl font-semibold">Built for the databases teams already run.</h3>
         <p className="mt-4 text-base leading-7 text-muted-foreground">
-          RelWave currently presents support for PostgreSQL, MySQL, MariaDB, and SQLite, with desktop workflows that can connect to local or remote environments.
+          RelWave supports PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, ClickHouse, and MongoDB — spanning relational, columnar, and document workflows locally or over SSH.
         </p>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="flex flex-wrap justify-center gap-3">
         {databases.map((database) => (
-          <div key={database.name} className="rounded-xl border border-border bg-card p-5 text-center shadow-sm">
+          <div
+            key={database.name}
+            className="w-[calc(50%-0.375rem)] sm:w-[calc(25%-0.5625rem)] rounded-xl border border-border bg-card p-5 text-center shadow-sm"
+          >
             <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg ">
               {database.icon}
             </div>
@@ -80,14 +83,15 @@ function AIFeature() {
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               Schema-aware assistant
             </div>
-            <h3 className="font-display text-3xl font-semibold leading-tight">AI-assisted SQL, with the database still in your hands.</h3>
+            <h3 className="font-display text-3xl font-semibold leading-tight">AI Performance Copilot &amp; SQL assistant, with the database still in your hands.</h3>
             <p className="mt-4 text-base leading-7 text-muted-foreground">
-              RelWave surfaces AI assistance for natural-language-to-SQL and query explanation. The website preview is descriptive; actual use depends on the app and any configured provider.
+              Generate queries, explain execution plans, and scaffold index migrations with client-side literal redaction before anything leaves your machine.
             </p>
             <div className="mt-7 flex flex-wrap gap-2 text-xs font-medium text-muted-foreground">
               <span className="rounded-full border border-border bg-background/60 px-3 py-1.5">Natural language</span>
-              <span className="rounded-full border border-border bg-background/60 px-3 py-1.5">Query explanation</span>
-              <span className="rounded-full border border-border bg-background/60 px-3 py-1.5">Your schema</span>
+              <span className="rounded-full border border-border bg-background/60 px-3 py-1.5">Performance Copilot</span>
+              <span className="rounded-full border border-border bg-background/60 px-3 py-1.5">Literal redaction</span>
+              <span className="rounded-full border border-border bg-background/60 px-3 py-1.5">Chart suggestions</span>
             </div>
           </div>
         </div>

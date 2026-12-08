@@ -10,18 +10,11 @@ import { Badge } from './ui/badge'
 
 const upcomingFeatures = [
     {
-        icon: <Sparkles className="w-5 h-5" />,
-        title: "Query Plan Visualizer",
-        description: "Visualize and optimize your query execution plans with interactive diagrams.",
-        status: "Planned",
-        progress: 20,
-    },
-    {
-        icon: <MessageSquare className="w-5 h-5" />,
-        title: "AI-Powered Queries",
-        description: "Generate SQL queries from natural language using AI assistance.",
-        status: "Research",
-        progress: 10,
+        icon: <Laptop className="w-5 h-5" />,
+        title: "macOS Support",
+        description: "Native macOS Universal application with full feature parity.",
+        status: "Coming Soon",
+        progress: 40,
     },
     {
         icon: <Timer className="w-5 h-5" />,
@@ -31,11 +24,18 @@ const upcomingFeatures = [
         progress: 15,
     },
     {
-        icon: <Laptop className="w-5 h-5" />,
-        title: "macOS Support",
-        description: "Native macOS application with full feature parity.",
-        status: "Coming Soon",
-        progress: 40,
+        icon: <Sparkles className="w-5 h-5" />,
+        title: "Saved Snippet & Workspace Sync",
+        description: "Share curated query libraries and connection templates across team repos.",
+        status: "Planned",
+        progress: 20,
+    },
+    {
+        icon: <MessageSquare className="w-5 h-5" />,
+        title: "Plugin & Custom Driver SDK",
+        description: "Extend RelWave with custom database connectors and formatters.",
+        status: "Research",
+        progress: 10,
     },
 ]
 
