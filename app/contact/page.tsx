@@ -48,7 +48,7 @@ export default function ContactPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen flex flex-col">
       <Header />
 
       <main className="flex-1 pt-32 pb-24">
@@ -75,7 +75,7 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="p-8 rounded-3xl border border-border/60 bg-card hover:border-primary/40 transition-all hover:shadow-xl group"
+                className="p-8 rounded-3xl border border-border/60 bg-background/35 backdrop-blur-md hover:border-primary/40 transition-all hover:shadow-xl group"
               >
                 <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 ${method.color}`}>
                   <method.icon className="w-6 h-6" />

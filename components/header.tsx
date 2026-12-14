@@ -7,7 +7,8 @@ import { useEffect, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { useTheme } from './theme-provider'
-import { Github, Menu, Moon, Sun, X } from 'lucide-react'
+import { useLatestRelease } from '@/hooks/use-latest-release'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 type NavItem = {
@@ -17,14 +18,16 @@ type NavItem = {
 }
 
 const navItems: NavItem[] = [
-  { label: 'Product', href: '#product' },
-  { label: 'Workflow', href: '#workflow' },
-  { label: 'Architecture', href: '#architecture' },
-  {label:"Contact", href:"/contact"},
+  { label: 'Workspace', href: '#workspace' },
+  { label: 'Schema & Git', href: '#schema' },
+  { label: 'Monitoring', href: '#monitoring' },
+  { label: 'Download', href: '#download' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export function Header() {
   const { isDark, toggleTheme, mounted } = useTheme()
+  const { downloadUrl } = useLatestRelease()
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
@@ -62,7 +65,7 @@ export function Header() {
     <motion.header
       initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/88 backdrop-blur-xl"
+      className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-transparent backdrop-blur-md"
     >
       <div className="section-shell flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-3" aria-label="RelWave home">
@@ -96,7 +99,7 @@ export function Header() {
             aria-label="RelWave on GitHub"
             data-umami-event="github_header"
           >
-            <Github className="w-4 h-4" />
+            <i className="devicon-github-original h-5 w-5" />
           </Link>
           <Button
             size="icon"
@@ -109,7 +112,7 @@ export function Header() {
             {mounted && isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
           <Button asChild className="hidden h-9 rounded-md px-4 font-semibold sm:inline-flex" data-umami-event="download_header">
-            <Link href="#download" onClick={(event) => handleSectionNavigation(event, '#download')}>Download</Link>
+            <Link href={downloadUrl}>Download</Link>
           </Button>
           <Button
             size="icon"
@@ -150,7 +153,7 @@ export function Header() {
               GitHub
             </Link>
             <Button asChild className="mt-2 h-11 w-full">
-              <Link href="#download" onClick={(event) => handleSectionNavigation(event, '#download')}>
+              <Link href={downloadUrl} onClick={() => setMenuOpen(false)}>
                 Download RelWave
               </Link>
             </Button>

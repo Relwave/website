@@ -11,7 +11,8 @@ html {
 /* Custom font */
 @theme inline {
   --font-sans: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: var(--font-heading), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-heading), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -37,57 +38,66 @@ html {
 }
 
 :root {
-  --radius: 0.35rem;
-  --background: oklch(0.965 0.012 50);
-  --foreground: oklch(0.2 0.012 50);
-  --card: oklch(0.985 0.008 50);
-  --card-foreground: oklch(0.2 0.012 50);
-  --popover: oklch(0.985 0.008 50);
-  --popover-foreground: oklch(0.2 0.012 50);
-  --primary: oklch(0.78 0.12 235);
-  --primary-foreground: oklch(0.2 0.012 50);
-  --secondary: oklch(0.91 0.025 290);
-  --secondary-foreground: oklch(0.25 0.03 290);
-  --muted: oklch(0.93 0.012 50);
-  --muted-foreground: oklch(0.43 0.015 50);
-  --accent: oklch(0.82 0.14 65);
-  --accent-foreground: oklch(0.25 0.04 50);
-  --destructive: oklch(0.58 0.2 25);
-  --border: oklch(0.25 0.012 50 / 28%);
-  --input: oklch(0.25 0.012 50 / 28%);
-  --ring: oklch(0.58 0.12 235);
-  --surface-cream: #f4efea;
-  --surface-blue: #97d4ff;
-  --surface-yellow: #f9ee3e;
+  --radius: 0.5rem;
+  --background: #fafafa;
+  --foreground: #111113;
+  --card: #ffffff;
+  --card-foreground: #111113;
+  --popover: #ffffff;
+  --popover-foreground: #111113;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --border: rgba(24, 24, 27, 0.1);
+  --input: rgba(24, 24, 27, 0.14);
+  --ring: #3f3f46;
+  --surface-cream: #fafafa;
+  --surface-blue: #f4f4f5;
+  --surface-yellow: #f4f4f5;
 }
 
 .dark {
-  --background: oklch(0.16 0.012 50);
-  --foreground: oklch(0.94 0.012 50);
-  --card: oklch(0.2 0.014 50);
-  --card-foreground: oklch(0.94 0.012 50);
-  --popover: oklch(0.2 0.014 50);
-  --popover-foreground: oklch(0.94 0.012 50);
-  --primary: oklch(0.78 0.12 235);
-  --primary-foreground: oklch(0.16 0.012 50);
-  --secondary: oklch(0.28 0.035 290);
-  --secondary-foreground: oklch(0.94 0.012 50);
-  --muted: oklch(0.24 0.014 50);
-  --muted-foreground: oklch(0.72 0.02 50);
-  --accent: oklch(0.72 0.13 65);
-  --accent-foreground: oklch(0.16 0.012 50);
-  --destructive: oklch(0.65 0.18 20);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 13%);
-  --ring: oklch(0.78 0.12 235);
-  --surface-cream: oklch(0.22 0.012 50);
-  --surface-blue: oklch(0.3 0.06 235);
-  --surface-yellow: oklch(0.48 0.1 75);
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111113;
+  --card-foreground: #fafafa;
+  --popover: #111113;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --secondary: #18181b;
+  --secondary-foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #18181b;
+  --accent-foreground: #fafafa;
+  --destructive: #f87171;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #52525b;
+  --surface-cream: #09090b;
+  --surface-blue: #09090b;
+  --surface-yellow: #09090b;
 }
 
 @layer base {
   * {
     @apply border-border;
+  }
+  html,
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
@@ -336,4 +346,36 @@ html {
 
 .animate-on-scroll.is-visible {
   animation: fade-in-up 0.6s ease-out forwards;
+}
+
+@keyframes rw-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rw-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.rw-fill {
+  width: 100%;
+  transform-origin: left;
+  animation: rw-fill var(--rw-fill-ms, 4200ms) linear both;
+}
+
+.rw-marquee {
+  animation: rw-marquee 28s linear infinite;
+}
+
+.rw-marquee:hover {
+  animation-play-state: paused;
 }

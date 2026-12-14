@@ -1,27 +1,26 @@
 import type { Metadata } from "next";
-import { DM_Sans, Space_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from '@/components/theme-provider'
 import { Footer } from '@/components/footer'
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const geistSans = Geist({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
+const geistMono = Geist_Mono({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "700"],
 });
 
 
 const BASE_URL = 'https://relwave.tech'
 
 const TITLE = 'RelWave — Database Client for Modern Developers'
-const DESCRIPTION = 'A fast, native database client for PostgreSQL, MySQL, MariaDB, and SQLite. Visual ER diagrams, Git integration, AI analysis, and migration management. Free and open source.'
+const DESCRIPTION = 'A fast, local-first database client for PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, ClickHouse, and MongoDB. Visual ER diagrams, Git schema diffs, Explain plans, and AI tuning.'
 const OG_IMAGE = `${BASE_URL}/og.png`  // 1200x630 proper OG image
 
 export const metadata: Metadata = {
@@ -134,8 +133,7 @@ const themeScript = `
   (function() {
     try {
       const stored = localStorage.getItem('relwave-theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (stored === 'dark' || (!stored && prefersDark)) {
+      if (stored !== 'light') {
         document.documentElement.classList.add('dark');
       }
     } catch (e) {}
@@ -154,11 +152,27 @@ export default function RootLayout({
         <script defer src="https://cloud.umami.is/script.js" data-website-id="6e859e8c-177a-4cd4-be7a-6c20ef39579d"></script>
         <script defer src="https://umami.yashh56.dev/script.js" data-website-id="9de2a8bb-7f60-4030-a46d-131b2fd525ad"></script>
         <script defer src="https://umami.yashh56.dev/recorder.js" data-website-id="9de2a8bb-7f60-4030-a46d-131b2fd525ad"></script>
+        <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
       </head>
-      <body className={`${dmSans.variable} ${spaceMono.variable} font-sans antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         <ThemeProvider>
-          {children}
-          <Footer />
+          <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-background">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/bg.png"
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full select-none object-cover opacity-35 dark:opacity-30"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-b from-background/45 via-background/70 to-background/90"
+            />
+          </div>
+          <div className="relative z-10">
+            {children}
+            <Footer />
+          </div>
         </ThemeProvider>
       </body>
     </html>
