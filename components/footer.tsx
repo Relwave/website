@@ -2,7 +2,9 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Github, Linkedin, Twitter } from 'lucide-react'
+import GithubOriginalIcon from 'react-devicons/github/original'
+import LinkedinOriginalIcon from 'react-devicons/linkedin/original'
+import TwitterOriginalIcon from 'react-devicons/twitter/original'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -20,6 +22,12 @@ export function Footer() {
         </div>
 
         <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+          <Link href="/databases" className="transition-colors hover:text-foreground">
+            Databases
+          </Link>
+          <Link href="/compare" className="transition-colors hover:text-foreground">
+            Compare
+          </Link>
           <Link
             href="https://github.com/Relwave/relwave-app/releases"
             target="_blank"
@@ -48,7 +56,7 @@ export function Footer() {
             className="text-muted-foreground transition-colors hover:text-foreground"
             aria-label="GitHub"
           >
-            <i className="devicon-github-original h-8 w-8" />
+            <GithubOriginalIcon size="1.25em" color="currentColor" />
           </Link>
           <Link
             data-umami-event="twitter_footer"
@@ -58,7 +66,7 @@ export function Footer() {
             className="text-muted-foreground transition-colors hover:text-foreground"
             aria-label="X"
           >
-            <i className="devicon-twitter-original h-8 w-8"></i>
+            <TwitterOriginalIcon size="1.25em" color="currentColor" />
           </Link>
           <Link
             data-umami-event="linkedin_footer"
@@ -68,7 +76,7 @@ export function Footer() {
             className="text-muted-foreground transition-colors hover:text-foreground"
             aria-label="LinkedIn"
           >
-            <i className="devicon-linkedin-plain colored h-8 w-8"></i>
+            <LinkedinOriginalIcon size="1.25em" color="currentColor" />
           </Link>
         </div>
       </div>

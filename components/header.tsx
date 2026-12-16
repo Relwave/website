@@ -10,6 +10,7 @@ import { useTheme } from './theme-provider'
 import { useLatestRelease } from '@/hooks/use-latest-release'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { motion } from 'framer-motion'
+import GithubOriginalIcon from 'react-devicons/github/original'
 
 type NavItem = {
   label: string
@@ -19,8 +20,8 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   { label: 'Workspace', href: '#workspace' },
-  { label: 'Schema & Git', href: '#schema' },
-  { label: 'Monitoring', href: '#monitoring' },
+  { label: 'Databases', href: '/databases' },
+  { label: 'Compare', href: '/compare' },
   { label: 'Download', href: '#download' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -99,7 +100,7 @@ export function Header() {
             aria-label="RelWave on GitHub"
             data-umami-event="github_header"
           >
-            <i className="devicon-github-original h-5 w-5" />
+            <GithubOriginalIcon size="1.25em" color="currentColor" />
           </Link>
           <Button
             size="icon"

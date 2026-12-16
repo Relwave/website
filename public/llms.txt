@@ -1,0 +1,42 @@
+# RelWave
+
+> RelWave is a 100% free, MIT open-source, local-first desktop database client for software and data engineers. Built with Tauri, Rust, React, and Node.js, it unifies SQL and MongoDB workspaces, visual ER diagrams, Git schema diffs, live WebSocket telemetry, and Obsidian vault documentation export in one native app.
+
+## Key Facts
+
+- **Website:** https://relwave.tech
+- **Repository:** https://github.com/Relwave/relwave-app
+- **License & Pricing:** 100% Free & MIT Open Source (no paid tiers, no subscriptions, no cloud account required)
+- **Platforms:** Windows and Linux (macOS support on the roadmap)
+- **Privacy & Security:** Local-first architecture; database passwords are encrypted on disk with AES-256-CBC and SSH passphrases use OS keychains
+
+## Supported Database Engines
+
+- [Supported Databases](https://relwave.tech/databases): Full built-in support across all 7 engines with zero paywalled connectors:
+  - **PostgreSQL** (schema introspection, Index Health, `EXPLAIN ANALYZE`, Git diffs, live telemetry)
+  - **MySQL & MariaDB** (multi-tab SQL workspace, ER diagrams, migrations, SSH tunnels)
+  - **SQLite** (zero-config local file inspection via `better-sqlite3`, table editing, ER diagrams)
+  - **DuckDB** (in-process columnar analytics, large result inspection, AI chart recommendations)
+  - **ClickHouse** (OLAP HTTP/HTTPS connector, query streaming, schema exploration)
+  - **MongoDB** (`mongosh`-style workspace, Aggregation Pipeline Builder, inferred collection relationships, bulk import/export, Mongo migrations)
+
+## Core Workflows & Differentiators
+
+- **Git-Native Schema Workflows:** Diff live SQL or MongoDB schemas against Git refs, generate SQL/MQL migration scripts, and inspect commit history inside the workspace.
+- **Interactive ER Diagrams:** React Flow schema diagrams with primary/foreign keys, 3 layout modes, PNG/SVG export, and freehand `tldraw` canvas annotations.
+- **Obsidian Integration:** One-way export of database overviews, table notes, saved queries, Mermaid ER diagrams, native `.canvas` boards, migration runbooks, and Index Health audits into a local Obsidian vault without overwriting user notes.
+- **Live Telemetry & Index Health:** WebSocket-backed throughput, connection, and active-query monitoring plus unused/duplicate index diagnostics.
+- **AI-Assisted Drafting (Optional, BYO Key):** Schema analysis, query drafting, `EXPLAIN` copilot, and chart recommendations supporting multiple LLM providers.
+
+## Comparisons
+
+- [RelWave vs DBeaver, TablePlus & DataGrip](https://relwave.tech/compare): Side-by-side comparison covering MIT licensing vs. commercial/freemium tiers, Tauri vs. JVM memory footprint, built-in MongoDB/DuckDB/ClickHouse support, Git schema diffs, and Obsidian vault export.
+
+## Pages
+
+- [Home](https://relwave.tech/): Product tour, interactive showcase, FAQ, and Windows/Linux downloads
+- [Databases](https://relwave.tech/databases): Detailed engine capabilities across SQL, analytics, and NoSQL
+- [Compare](https://relwave.tech/compare): Comparison against DBeaver, TablePlus, and DataGrip
+- [Contact](https://relwave.tech/contact): Support, bug reports, GitHub discussions, and sponsorship
+- [Privacy Policy](https://relwave.tech/privacy)
+- [Terms of Service](https://relwave.tech/terms)
