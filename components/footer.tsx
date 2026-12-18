@@ -28,6 +28,9 @@ export function Footer() {
           <Link href="/compare" className="transition-colors hover:text-foreground">
             Compare
           </Link>
+          <Link href="/blog" className="transition-colors hover:text-foreground">
+            Blog
+          </Link>
           <Link
             href="https://github.com/Relwave/relwave-app/releases"
             target="_blank"

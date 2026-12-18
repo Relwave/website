@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "RelWave vs DBeaver, TablePlus & DataGrip | Open-Source Database Client",
   description:
-    "Compare RelWave against DBeaver, TablePlus, and DataGrip. 100% free MIT open-source, local-first Tauri app with Git schema diffs, ER diagrams, Obsidian export, and 7 SQL/NoSQL engines.",
+    "Compare RelWave against DBeaver, TablePlus, and DataGrip. 100% free MIT open-source, local-first Tauri app with Git schema diffs, ER diagrams, Obsidian export, and 8 SQL, NoSQL & Key-Value engines.",
   alternates: {
     canonical: "https://relwave.tech/compare",
   },
@@ -44,9 +44,9 @@ const ROWS: Array<{
     datagrip: true,
   },
   {
-    feature: "DuckDB, ClickHouse & MongoDB",
-    relwave: "Built-in (all 7 engines)",
-    dbeaver: "MongoDB in PRO only",
+    feature: "DuckDB, ClickHouse, MongoDB & Redis",
+    relwave: "Built-in (all 8 engines)",
+    dbeaver: "MongoDB & Redis in PRO only",
     tableplus: "Supported",
     datagrip: "Supported",
   },

@@ -22,6 +22,7 @@ const navItems: NavItem[] = [
   { label: 'Workspace', href: '#workspace' },
   { label: 'Databases', href: '/databases' },
   { label: 'Compare', href: '/compare' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Download', href: '#download' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -85,6 +86,7 @@ export function Header() {
               target={item.external ? '_blank' : undefined}
               rel={item.external ? 'noopener noreferrer' : undefined}
               className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
+              data-umami-event={`nav_${item.label.toLowerCase()}`}
             >
               {item.label}
             </Link>
@@ -140,6 +142,7 @@ export function Header() {
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 className="rounded-md px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+                data-umami-event={`nav_${item.label.toLowerCase()}`}
               >
                 {item.label}
               </Link>
@@ -149,11 +152,12 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-md px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+              data-umami-event="nav_github"
               onClick={() => setMenuOpen(false)}
             >
               GitHub
             </Link>
-            <Button asChild className="mt-2 h-11 w-full">
+            <Button asChild className="mt-2 h-11 w-full" data-umami-event="nav_download">
               <Link href={downloadUrl} onClick={() => setMenuOpen(false)}>
                 Download RelWave
               </Link>

@@ -105,7 +105,7 @@ export function Hero() {
 
           <div className="grid grid-cols-3 gap-4 border-t border-border pt-6 lg:col-span-6 lg:border-t-0 lg:pt-0">
             {[
-              ["7", "SQL & NoSQL engines"],
+              ["8", "SQL & NoSQL engines"],
               ["MIT", "Free & open source"],
               ["Local", "AES-256 encrypted keys"],
             ].map(([value, label]) => (

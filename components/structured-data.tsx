@@ -13,7 +13,7 @@ export function StructuredData() {
           "name": "Yashh56",
           "url": "https://github.com/Yashh56"
         },
-        "description": "RelWave is a modern, local-first database management and visualization tool for PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, ClickHouse, and MongoDB.",
+        "description": "RelWave is a modern, local-first database management and visualization tool for PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, ClickHouse, MongoDB, and Redis.",
         "offers": {
           "@type": "Offer",
           "price": "0",

@@ -8,7 +8,7 @@ import { databases } from "@/lib/databases";
 export const metadata: Metadata = {
   title: "Supported Databases & Workflows | RelWave",
   description:
-    "Explore how RelWave supports PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, ClickHouse, and MongoDB with SQL/MQL workspaces, ER diagrams, Git schema diffs, and Obsidian export.",
+    "Explore how RelWave supports PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, ClickHouse, MongoDB, and Redis with SQL/MQL/KV workspaces, ER diagrams, Git schema diffs, and Obsidian export.",
   alternates: {
     canonical: "https://relwave.tech/databases",
   },
@@ -50,6 +50,11 @@ const ENGINE_DETAILS: Record<string, { category: string; highlights: string }> =
     highlights:
       "mongosh-style query workspace, Aggregation Pipeline Builder, inferred collection relationships, bulk import/export, and Mongo migrations.",
   },
+  Redis: {
+    category: "Key-Value",
+    highlights:
+      "Non-blocking SCAN key browser, type-aware editors (string, hash, list, set, zset, stream), guarded CLI console, Slowlog viewer, and live Pub/Sub inspector.",
+  },
 };
 
 export default function DatabasesPage() {
@@ -59,10 +64,10 @@ export default function DatabasesPage() {
       <main className="section-shell pb-24 pt-32">
         <div className="max-w-3xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-            7 supported engines
+            8 supported engines
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            One local-first workspace for SQL, analytics, and MongoDB.
+            One local-first workspace for SQL, analytics, MongoDB, and Redis.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Every supported engine works out of the box with no paid add-ons: explore schemas, run
@@ -100,13 +105,13 @@ export default function DatabasesPage() {
         </div>
 
         <div className="mt-12 flex flex-wrap items-center gap-3">
-          <Button asChild size="lg">
+          <Button asChild size="lg" data-umami-event="nav_download">
             <Link href="/#download">
               Download for Windows & Linux
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
+          <Button asChild size="lg" variant="outline" data-umami-event="nav_compare">
             <Link href="/compare">Compare with DBeaver & TablePlus</Link>
           </Button>
         </div>
