@@ -21,7 +21,7 @@ const BASE_URL = 'https://relwave.tech'
 
 const TITLE = 'RelWave — Database Client for Modern Developers'
 const DESCRIPTION = 'A fast, local-first database client for PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, ClickHouse, MongoDB, and Redis. Visual ER diagrams, Git schema diffs, Explain plans, and AI tuning.'
-const OG_IMAGE = `${BASE_URL}/og.png`  // 1200x630 proper OG image
+const OG_IMAGE = `${BASE_URL}/og-v2.png`  // 1200x630 proper OG image
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),

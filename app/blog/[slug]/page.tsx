@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const url = `https://relwave.tech/blog/${post.slug}`;
   const ogImage = post.coverImage
     ? `https://relwave.tech${post.coverImage}`
-    : "https://relwave.tech/og.png";
+    : "https://relwave.tech/og-v2.png";
 
   return {
     title: post.title,
@@ -65,7 +65,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const articleImage = post.coverImage
     ? `https://relwave.tech${post.coverImage}`
-    : "https://relwave.tech/og.png";
+    : "https://relwave.tech/og-v2.png";
 
   const articleJsonLd = {
     "@context": "https://schema.org",
